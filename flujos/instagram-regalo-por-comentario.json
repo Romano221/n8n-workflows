@@ -2,67 +2,67 @@
   "name": "Instagram · Regalo por privado a quien comenta",
   "nodes": [
     {
-      "id": "8e81906c-8817-48e9-87a4-d059821e4472",
+      "id": "04f9b703-c185-4b82-8840-9e8a529efbc8",
       "name": "Qué hace este flujo",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        -60
+        200,
+        -200
       ],
       "parameters": {
         "content": "## Instagram: regalo por privado a quien comenta\nCada 5 minutos revisa los comentarios de los últimos reels. Si alguien comenta una palabra clave (por ejemplo **CHATBOT**), le manda por privado el recurso prometido y lo anota para no repetirlo.\n\n**Para usarlo:** credencial de encabezado con el token de Instagram Graph API · palabras y regalos en *Configuración* · elegir un flujo de errores en *Settings → Error workflow*.",
         "width": 560,
-        "height": 300,
+        "height": 280,
         "color": 4
       }
     },
     {
-      "id": "20530019-654a-4455-9e84-b651ebe529ed",
+      "id": "61132ef7-8247-41f9-aa37-26e02cce16e9",
       "name": "1 Leer",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        680,
-        220
+        630,
+        120
       ],
       "parameters": {
         "content": "### 1. Leer\nCuenta, reels recientes y sus comentarios. Reintenta 3 veces si Instagram no responde; si un reel falla, sigue con los demás.",
-        "width": 880,
-        "height": 420,
+        "width": 830,
+        "height": 500,
         "color": 7
       }
     },
     {
-      "id": "2bd3b6a9-a822-4988-8b30-a4a11e8a2fd9",
+      "id": "e3bec78c-4bc1-432d-8e75-317c3aad4e2f",
       "name": "2 Decidir",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1560,
-        220
+        1500,
+        120
       ],
       "parameters": {
         "content": "### 2. Decidir\nSolo comentarios nuevos, de otra persona, de menos de 7 días y con palabra clave.",
         "width": 220,
-        "height": 420,
-        "color": 5
+        "height": 500,
+        "color": 7
       }
     },
     {
-      "id": "ba69de99-df4f-47ec-9346-dfe555817242",
+      "id": "922a989c-8f13-4245-a600-9cc83082bb96",
       "name": "3 Responder",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1780,
-        220
+        1760,
+        120
       ],
       "parameters": {
         "content": "### 3. Responder y anotar\nEnvía de a uno, con 4 s entre mensajes. Solo se marcan los que Instagram aceptó; los rechazados se reintentan en la próxima vuelta.",
-        "width": 700,
-        "height": 420,
-        "color": 6
+        "width": 420,
+        "height": 560,
+        "color": 7
       }
     },
     {
@@ -72,7 +72,7 @@
       "typeVersion": 1.2,
       "position": [
         240,
-        300
+        320
       ],
       "parameters": {
         "rule": {
@@ -86,31 +86,31 @@
       }
     },
     {
-      "id": "29fb6ad3-0da0-4dda-b7c7-b6f352fe7f92",
+      "id": "38712703-2e86-4ddb-8af1-8b53f69f59d1",
       "name": "Configuración",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
         460,
-        300
+        320
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "fd168ceb-655e-48b5-9938-5452acd4d10c",
+              "id": "dabbe39b-c4fa-4802-9b38-9205168c0a97",
               "name": "regalos",
               "value": "={{ {\"CHATBOT\":{\"url\":\"https://demos-juanromano.pages.dev/regalos/guia-chatbot-whatsapp-ia.pdf\",\"nombre\":\"la guía para armar tu chatbot de WhatsApp con IA\"},\"TURNOS\":{\"url\":\"https://demos-juanromano.pages.dev/regalos/guia-turnos.pdf\",\"nombre\":\"la guía: Turnos automáticos con recordatorio por WhatsApp para que los clientes reserven solos\"}} }}",
               "type": "object"
             },
             {
-              "id": "ee32e63a-8dd7-4977-9963-3369ea80d144",
+              "id": "3691d08a-da06-4ba2-bf74-c5a745d59009",
               "name": "diasHaciaAtras",
               "value": 6.5,
               "type": "number"
             },
             {
-              "id": "c61bedc5-cd77-4bcf-90f1-3b25e2481824",
+              "id": "e175c3d5-32cf-4d02-babc-cbb9450bd401",
               "name": "cierreDelMensaje",
               "value": "Si querés que te lo arme yo para tu negocio, escribime por acá.",
               "type": "string"
@@ -127,7 +127,7 @@
       "typeVersion": 4.2,
       "position": [
         680,
-        300
+        320
       ],
       "parameters": {
         "url": "https://graph.instagram.com/v23.0/me?fields=user_id,username",
@@ -152,7 +152,7 @@
       "typeVersion": 4.2,
       "position": [
         900,
-        300
+        320
       ],
       "parameters": {
         "url": "https://graph.instagram.com/v23.0/me/media?fields=id,timestamp,media_product_type&limit=15",
@@ -177,7 +177,7 @@
       "typeVersion": 1,
       "position": [
         1120,
-        300
+        320
       ],
       "parameters": {
         "fieldToSplitOut": "data",
@@ -191,7 +191,7 @@
       "typeVersion": 4.2,
       "position": [
         1340,
-        300
+        320
       ],
       "parameters": {
         "url": "={{ 'https://graph.instagram.com/v23.0/' + $json.id + '/comments?fields=id,text,timestamp,username,from&limit=50' }}",
@@ -217,7 +217,7 @@
       "typeVersion": 2,
       "position": [
         1560,
-        300
+        320
       ],
       "parameters": {
         "jsCode": "// Busca comentarios nuevos con una palabra clave y arma el mensaje privado.\n// Las palabras clave y los regalos se editan en el nodo \"Configuración\", no acá.\nconst cfg = $('Configuración').first().json;\nconst REGALOS = cfg.regalos;\nconst datos = $getWorkflowStaticData('global'); datos.respondidos = datos.respondidos || {};\nconst yo = $('Mi cuenta').first().json;\nconst limite = Date.now() - cfg.diasHaciaAtras * 24 * 3600e3; // Instagram solo deja responder por privado comentarios de hace menos de 7 días\nconst salida = [];\nfor (const it of $input.all()) {\n  for (const c of (it.json.data || [])) {\n    if (datos.respondidos[c.id]) continue;                                   // ya respondido\n    if (new Date(c.timestamp).getTime() < limite) continue;                  // demasiado viejo\n    if (c.from && yo.user_id && String(c.from.id) === String(yo.user_id)) continue; // comentario propio\n    const txt = (c.text || '').toUpperCase();\n    const palabra = Object.keys(REGALOS).find(p => new RegExp('\\\\b' + p + '\\\\b').test(txt));\n    if (!palabra) continue;\n    const r = REGALOS[palabra];\n    salida.push({ json: { comment_id: c.id, ig_id: yo.user_id, usuario: (c.from && c.from.username) || c.username || '', palabra,\n      texto: 'Hola! Gracias por comentar 🙌 Acá tenés ' + r.nombre + ': ' + r.url + ' ' + cfg.cierreDelMensaje } });\n  }\n}\nreturn salida;"
@@ -230,7 +230,7 @@
       "typeVersion": 4.2,
       "position": [
         1780,
-        300
+        320
       ],
       "parameters": {
         "url": "={{ 'https://graph.instagram.com/v23.0/' + $json.ig_id + '/messages' }}",
@@ -267,32 +267,32 @@
       "typeVersion": 2,
       "position": [
         2000,
-        300
+        320
       ],
       "parameters": {
         "jsCode": "// Marca como respondidos SOLO los mensajes que Instagram aceptó.\n// Los que fallaron no se marcan y se reintentan solos en la próxima vuelta.\nconst datos = $getWorkflowStaticData('global'); datos.respondidos = datos.respondidos || {};\nconst enviados = $('Filtrar palabras clave').all();\nlet n = 0;\nfor (const it of $input.all()) {\n  const p = Array.isArray(it.pairedItem) ? it.pairedItem[0] : it.pairedItem;\n  const origen = enviados[(p && p.item) || 0];\n  if (origen) { datos.respondidos[origen.json.comment_id] = new Date().toISOString(); n++; }\n}\nconst k = Object.keys(datos.respondidos); // guardar solo los últimos 2000\nif (k.length > 2000) k.slice(0, k.length - 2000).forEach(x => delete datos.respondidos[x]);\nreturn [{ json: { enviados: n } }];"
       }
     },
     {
-      "id": "67f18cb9-e7cf-4f5e-9243-1f0f24ec612b",
+      "id": "9cc722ea-5304-4c18-b86c-2361a2abd778",
       "name": "Queda para la próxima vuelta",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
         2000,
-        480
+        500
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "43d1c5cd-9d23-4e39-b351-dd31c3f00070",
+              "id": "064ac6b7-b384-4d35-bd52-3949d1d826dd",
               "name": "motivo",
               "value": "={{ $json.error?.message || 'Instagram rechazó el mensaje' }}",
               "type": "string"
             },
             {
-              "id": "45920366-1ddd-4c88-8220-e23d494385ad",
+              "id": "a5c1d840-72e6-4b89-9f25-9aa71361ff58",
               "name": "comentario",
               "value": "={{ $('Filtrar palabras clave').itemMatching($itemIndex).json.comment_id }}",
               "type": "string"

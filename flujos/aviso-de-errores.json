@@ -2,40 +2,40 @@
   "name": "Aviso de errores",
   "nodes": [
     {
-      "id": "b6003cf9-021e-4182-bb23-249adb0d143c",
+      "id": "38771344-182a-4386-a7c8-5050776056c3",
       "name": "Qué hace",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        0
+        180,
+        40
       ],
       "parameters": {
         "content": "## Aviso de errores\nSi cualquier flujo que lo tenga elegido en *Settings → Error workflow* se corta, llega un mensaje por Telegram con el flujo, el nodo, el error y el link a la ejecución.",
         "width": 460,
-        "height": 200,
+        "height": 160,
         "color": 4
       }
     },
     {
-      "id": "da92dd93-58fb-4804-aac9-28a35e387fcb",
+      "id": "296821a9-12c7-4220-889b-506868e76181",
       "name": "Cuando falla un flujo",
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
       "position": [
         240,
-        240
+        300
       ],
       "parameters": {}
     },
     {
-      "id": "b9d4d4f6-0cb8-4d38-9909-0259cc7a8994",
+      "id": "a24a0cfc-72e8-4dc2-bb2c-dc89213b6425",
       "name": "Avisar por Telegram",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
         480,
-        240
+        300
       ],
       "parameters": {
         "chatId": "TU_CHAT_ID",
