@@ -2,7 +2,7 @@
   "name": "Aviso de errores",
   "nodes": [
     {
-      "id": "38771344-182a-4386-a7c8-5050776056c3",
+      "id": "b6177154-69ce-4616-9b1d-6ad5147de701",
       "name": "Qué hace",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -18,7 +18,7 @@
       }
     },
     {
-      "id": "296821a9-12c7-4220-889b-506868e76181",
+      "id": "138955a1-10e5-4690-bd23-d35c2ecd2e49",
       "name": "Cuando falla un flujo",
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
@@ -29,7 +29,7 @@
       "parameters": {}
     },
     {
-      "id": "a24a0cfc-72e8-4dc2-bb2c-dc89213b6425",
+      "id": "2eca7169-13b2-4bc7-8dfc-181ef798f009",
       "name": "Avisar por Telegram",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,

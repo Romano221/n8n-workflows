@@ -2,7 +2,7 @@
   "name": "Instagram · Regalo por privado a quien comenta",
   "nodes": [
     {
-      "id": "04f9b703-c185-4b82-8840-9e8a529efbc8",
+      "id": "89b56c70-7246-48f5-b933-99dcabef38de",
       "name": "Qué hace este flujo",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -18,7 +18,7 @@
       }
     },
     {
-      "id": "61132ef7-8247-41f9-aa37-26e02cce16e9",
+      "id": "15f67525-f45d-4c97-b8e5-f69e4d9f43b8",
       "name": "1 Leer",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -34,7 +34,7 @@
       }
     },
     {
-      "id": "e3bec78c-4bc1-432d-8e75-317c3aad4e2f",
+      "id": "89a0e44e-3b24-4ead-bb91-1d61d7199ee3",
       "name": "2 Decidir",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -50,7 +50,7 @@
       }
     },
     {
-      "id": "922a989c-8f13-4245-a600-9cc83082bb96",
+      "id": "6a1c599f-fde6-433f-9fe4-9ae8ccb06c3c",
       "name": "3 Responder",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -86,7 +86,7 @@
       }
     },
     {
-      "id": "38712703-2e86-4ddb-8af1-8b53f69f59d1",
+      "id": "77f61738-2e56-4de4-98d0-ca3ac0e4b3a4",
       "name": "Configuración",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -98,19 +98,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "dabbe39b-c4fa-4802-9b38-9205168c0a97",
+              "id": "3d3946a0-e852-4a4a-beb0-55bc90de6b56",
               "name": "regalos",
-              "value": "={{ {\"CHATBOT\":{\"url\":\"https://demos-juanromano.pages.dev/regalos/guia-chatbot-whatsapp-ia.pdf\",\"nombre\":\"la guía para armar tu chatbot de WhatsApp con IA\"},\"TURNOS\":{\"url\":\"https://demos-juanromano.pages.dev/regalos/guia-turnos.pdf\",\"nombre\":\"la guía: Turnos automáticos con recordatorio por WhatsApp para que los clientes reserven solos\"}} }}",
+              "value": "{\n  \"CHATBOT\": {\n    \"url\": \"https://demos-juanromano.pages.dev/regalos/guia-chatbot-whatsapp-ia.pdf\",\n    \"nombre\": \"la guía para armar tu chatbot de WhatsApp con IA\"\n  },\n  \"TURNOS\": {\n    \"url\": \"https://demos-juanromano.pages.dev/regalos/guia-turnos.pdf\",\n    \"nombre\": \"la guía: Turnos automáticos con recordatorio por WhatsApp para que los clientes reserven solos\"\n  }\n}",
               "type": "object"
             },
             {
-              "id": "3691d08a-da06-4ba2-bf74-c5a745d59009",
+              "id": "60c1b1aa-9be9-4ebd-acc7-388da7aaa2e9",
               "name": "diasHaciaAtras",
               "value": 6.5,
               "type": "number"
             },
             {
-              "id": "e175c3d5-32cf-4d02-babc-cbb9450bd401",
+              "id": "4d1b324d-f51c-4160-a088-17ae679fba49",
               "name": "cierreDelMensaje",
               "value": "Si querés que te lo arme yo para tu negocio, escribime por acá.",
               "type": "string"
@@ -274,7 +274,7 @@
       }
     },
     {
-      "id": "9cc722ea-5304-4c18-b86c-2361a2abd778",
+      "id": "ae63d9f9-d04b-4e8a-ba95-ef90e140cad5",
       "name": "Queda para la próxima vuelta",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -286,13 +286,13 @@
         "assignments": {
           "assignments": [
             {
-              "id": "064ac6b7-b384-4d35-bd52-3949d1d826dd",
+              "id": "365b6398-f07d-42bb-ad23-67b24d720e59",
               "name": "motivo",
               "value": "={{ $json.error?.message || 'Instagram rechazó el mensaje' }}",
               "type": "string"
             },
             {
-              "id": "a5c1d840-72e6-4b89-9f25-9aa71361ff58",
+              "id": "6ef35a2b-92be-4df7-84d1-1d55b17d9a37",
               "name": "comentario",
               "value": "={{ $('Filtrar palabras clave').itemMatching($itemIndex).json.comment_id }}",
               "type": "string"
