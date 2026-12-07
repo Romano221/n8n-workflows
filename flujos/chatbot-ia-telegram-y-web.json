@@ -1,0 +1,677 @@
+{
+  "name": "Chatbot con IA · Telegram y web (demo)",
+  "nodes": [
+    {
+      "id": "1c6c33bc-0ca2-421d-ae98-ba0487b6f2c8",
+      "name": "Qué hace este flujo",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        -120
+      ],
+      "parameters": {
+        "content": "## Chatbot con IA para Telegram y web\nUn mismo asistente atiende Telegram y el chat de una página. Responde solo con el catálogo y las preguntas frecuentes de una planilla, recuerda la charla de cada cliente y anota pedidos y turnos en la planilla.\n\n**Para usarlo:** credenciales de Telegram y Gemini · datos de la planilla en *Configuración* · flujo de errores en *Settings → Error workflow*.\n*Negocio de ejemplo: es una demo de portfolio.*",
+        "width": 620,
+        "height": 300,
+        "color": 4
+      }
+    },
+    {
+      "id": "48142a3d-6e25-491f-936c-46c70ac7f9a4",
+      "name": "1 Entradas",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        160
+      ],
+      "parameters": {
+        "content": "### 1. Entradas\nTelegram avisa al instante cada mensaje (webhook). El chat web entra por POST. Los dos quedan con la misma forma: canal, chatId, nombre, texto.",
+        "width": 900,
+        "height": 480,
+        "color": 7
+      }
+    },
+    {
+      "id": "f7dce56a-4b97-4e65-a86a-b96e850e002e",
+      "name": "2 Contexto",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        160
+      ],
+      "parameters": {
+        "content": "### 2. Contexto del negocio\nLee productos y preguntas frecuentes de la planilla. Reintenta si Google no responde.",
+        "width": 620,
+        "height": 480,
+        "color": 5
+      }
+    },
+    {
+      "id": "3cd5d08b-f650-4b30-8426-a8c13fb650e5",
+      "name": "3 IA",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        160
+      ],
+      "parameters": {
+        "content": "### 3. IA\nGemini responde en JSON con un esquema fijo (respuesta, acción, datos del pedido). Recuerda los últimos 12 mensajes de cada persona. Si Gemini falla, se contesta un mensaje de respaldo en lugar de dejar al cliente sin respuesta.",
+        "width": 620,
+        "height": 480,
+        "color": 3
+      }
+    },
+    {
+      "id": "39ff1aaa-8857-4f0b-bc56-50fb5c81faa5",
+      "name": "4 Salida",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2520,
+        100
+      ],
+      "parameters": {
+        "content": "### 4. Guardar y responder\nSi hay pedido o turno, se anota en la planilla. La respuesta vuelve por el mismo canal.",
+        "width": 520,
+        "height": 620,
+        "color": 6
+      }
+    },
+    {
+      "id": "e433d08e-3701-4491-a28d-22802a24da2b",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "webhookId": "46ab61f4-6f90-4c4a-8936-7f20dcc727d2",
+      "position": [
+        240,
+        240
+      ],
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "<tu credencial de Telegram>"
+        }
+      }
+    },
+    {
+      "id": "fcb5e08f-7d51-45aa-b49f-529b54ea9450",
+      "name": "Mensaje de Telegram",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        240
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "995f7aeb-1f39-4658-96ef-2e4fdfd42955",
+              "name": "canal",
+              "value": "telegram",
+              "type": "string"
+            },
+            {
+              "id": "dcb4e1fd-d806-4782-925d-57c57834c864",
+              "name": "chatId",
+              "value": "={{ String($json.message.chat.id) }}",
+              "type": "string"
+            },
+            {
+              "id": "692f94dc-48b5-41ce-bcd8-c0b25ba80edb",
+              "name": "nombre",
+              "value": "={{ $json.message.from.first_name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "47595385-7fc2-446d-9b95-5ed6d74c37a7",
+              "name": "texto",
+              "value": "={{ $json.message.text || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "w1",
+      "name": "Chat web",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        460
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatbot-demo",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      }
+    },
+    {
+      "id": "a70694af-51af-4cf0-9d50-f0295da78d0a",
+      "name": "Mensaje web",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        460
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "73ff47cb-fb70-431c-bffd-8e3c1a6e4584",
+              "name": "canal",
+              "value": "web",
+              "type": "string"
+            },
+            {
+              "id": "31ac5686-8ec6-4f93-b4a6-dc4b75bc16c8",
+              "name": "chatId",
+              "value": "={{ 'web-' + String($json.body.sessionId || 'anon').slice(0, 40) }}",
+              "type": "string"
+            },
+            {
+              "id": "0cad38f2-93b4-484e-97f8-90217fdc0e5c",
+              "name": "nombre",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "549e7965-8f5a-42a6-818a-c3c91a0e5155",
+              "name": "texto",
+              "value": "={{ String($json.body.message || '').slice(0, 800) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "m1",
+      "name": "Entrada unificada",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        700,
+        340
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "6bfe94a8-4b2f-4c73-b034-18424c0f24ad",
+      "name": "¿Tiene texto?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        340
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7508d0e6-e432-4762-ade8-c08ee9c6b5a0",
+              "leftValue": "={{ $json.texto }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "54d3ba12-e6b9-4260-8ab3-087b86e9b27c",
+      "name": "Configuración",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1200,
+        340
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "40bc4340-8919-4dcd-8c4e-8b189a9b7dc1",
+              "name": "urlPlanilla",
+              "value": "https://script.google.com/macros/s/TU_ID_DE_APPS_SCRIPT/exec",
+              "type": "string"
+            },
+            {
+              "id": "5049658d-d3b1-4cb1-be60-86e2d43333b5",
+              "name": "clavePlanilla",
+              "value": "TU_CLAVE_DE_LA_PLANILLA",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {},
+        "includeOtherFields": true
+      }
+    },
+    {
+      "id": "h1",
+      "name": "Leer catálogo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1400,
+        340
+      ],
+      "parameters": {
+        "url": "={{ $('Configuración').first().json.urlPlanilla + '?k=' + encodeURIComponent($('Configuración').first().json.clavePlanilla) + '&hoja=Productos' }}",
+        "options": {}
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "h2",
+      "name": "Leer preguntas frecuentes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        340
+      ],
+      "parameters": {
+        "url": "={{ $('Configuración').first().json.urlPlanilla + '?k=' + encodeURIComponent($('Configuración').first().json.clavePlanilla) + '&hoja=Preguntas%20frecuentes' }}",
+        "options": {}
+      },
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "c3",
+      "name": "Armar pedido a Gemini",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1900,
+        340
+      ],
+      "parameters": {
+        "jsCode": "// Arma el pedido a Gemini: catálogo y preguntas de la planilla + lo que se habló antes con esa persona.\nconst s = $getWorkflowStaticData('global');\ns.hist = s.hist || {};\nconst productos = $('Leer catálogo').first().json.filas || [];\nconst faq = $('Leer preguntas frecuentes').first().json.filas || [];\nconst catalogo = productos.map(p => `- ${p['Producto']} (${p['Categoría']}): $${Number(p['Precio']).toLocaleString('es-AR')}. ${p['Descripción']} Anticipación: ${p['Anticipación']}.`).join('\\n');\nconst preguntas = faq.map(f => `- ${f['Pregunta']}: ${f['Respuesta']}`).join('\\n');\nconst hoy = new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Argentina/Buenos_Aires' });\nconst sistema = `Sos la asistente virtual de Almíbar, una pastelería de ejemplo. ES UN NEGOCIO FICTICIO: esto es una demo de portfolio.\nHablás en español rioplatense, cálida y breve (2 a 4 oraciones), sin listas largas. Hoy es ${hoy}.\nUsá SOLO esta información; si no sabés algo, decí que lo consultás con el equipo.\n\nCATÁLOGO\n${catalogo}\n\nPREGUNTAS FRECUENTES\n${preguntas}\n\nTAREAS\n1) Responder dudas.\n2) Tomar pedidos: necesitás producto, cantidad, día de retiro (o envío), nombre y un contacto (WhatsApp). Pedí de a uno lo que falte. Cuando tengas TODO, confirmá con el total y devolvé accion \"pedido\".\n3) Agendar turnos de degustación (martes a viernes de 15 a 18 h): necesitás día, hora, nombre y contacto. Cuando tengas todo, confirmá y devolvé accion \"turno\".\nSi no hay nada para guardar, accion \"ninguna\". Nunca inventes productos ni precios.\nIMPORTANTE: cuando accion sea \"pedido\" o \"turno\", completá TODOS los campos con lo que se dijo en TODA la conversación: nombre, contacto, producto, cantidad y retiro (SIEMPRE con el día, por ejemplo \"jueves, retiro en el local\" o \"sábado, envío\"), o dia, hora y motivo.`;\nreturn $('Entrada unificada').all().map(it => {\n  const m = it.json;\n  const h = (s.hist[m.chatId] || []).slice(-12);\n  const contents = [...h.map(x => ({ role: x.r, parts: [{ text: x.t }] })), { role: 'user', parts: [{ text: m.texto }] }];\n  const body = {\n    systemInstruction: { parts: [{ text: sistema }] },\n    contents,\n    generationConfig: {\n      temperature: 0.4,\n      responseMimeType: 'application/json',\n      responseSchema: { type: 'OBJECT', properties: {\n        respuesta: { type: 'STRING' },\n        accion: { type: 'STRING', enum: ['ninguna', 'pedido', 'turno'] },\n        nombre: { type: 'STRING' }, contacto: { type: 'STRING' },\n        producto: { type: 'STRING' }, cantidad: { type: 'NUMBER' }, retiro: { type: 'STRING' },\n        dia: { type: 'STRING' }, hora: { type: 'STRING' }, motivo: { type: 'STRING' },\n      }, required: ['respuesta', 'accion'] },\n    },\n  };\n  return { json: { ...m, geminiBody: JSON.stringify(body) } };\n});"
+      }
+    },
+    {
+      "id": "h3",
+      "name": "Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2100,
+        340
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.geminiBody }}",
+        "options": {}
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "",
+          "name": "<tu credencial de Gemini>"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c4",
+      "name": "Entender respuesta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2300,
+        340
+      ],
+      "parameters": {
+        "jsCode": "// Lee lo que contestó Gemini, guarda la charla y prepara la fila si hay que anotar un pedido o un turno.\nconst s = $getWorkflowStaticData('global');\ns.hist = s.hist || {};\nconst entrada = $('Armar pedido a Gemini').all();\nconst ahora = \"'\" + new Date().toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour12: false });\nreturn $input.all().map((it, i) => {\n  const m = entrada[i].json;\n  let r = { respuesta: 'Perdón, se me cruzaron los cables. ¿Me lo repetís?', accion: 'ninguna' };\n  try { r = JSON.parse(it.json.candidates[0].content.parts[0].text); } catch (e) {}\n  const h = s.hist[m.chatId] || [];\n  h.push({ r: 'user', t: m.texto }, { r: 'model', t: r.respuesta });\n  s.hist[m.chatId] = h.slice(-16);\n  // Lo que ya sabemos de esta persona (para no volver a pedirlo ni perderlo entre un pedido y un turno).\n  s.perfil = s.perfil || {};\n  const p = s.perfil[m.chatId] = { ...(s.perfil[m.chatId] || {}), ...(r.nombre ? { nombre: r.nombre } : {}), ...(r.contacto ? { contacto: r.contacto } : {}) };\n  r.nombre = r.nombre || p.nombre; r.contacto = r.contacto || p.contacto;\n  const txt = (v) => (v === undefined || v === null || v === '') ? '' : \"'\" + String(v);\n  let hoja = '', fila = [];\n  if (r.accion === 'pedido') {\n    hoja = 'Pedidos';\n    fila = [ahora, 'ALM-' + Math.floor(1000 + Math.random() * 9000), r.nombre || m.nombre, r.contacto || '', r.producto || '', r.cantidad || 1, txt(r.retiro), m.canal === 'telegram' ? 'Telegram' : 'Chat web', 'Nuevo'];\n  } else if (r.accion === 'turno') {\n    hoja = 'Turnos';\n    fila = [ahora, r.nombre || m.nombre, r.contacto || '', txt(r.dia), txt(r.hora), r.motivo || 'Degustación', m.canal === 'telegram' ? 'Telegram' : 'Chat web'];\n  }\n  return { json: { ...m, respuesta: r.respuesta, accion: r.accion, hoja, fila } };\n});"
+      }
+    },
+    {
+      "id": "i1",
+      "name": "¿Hay que anotar algo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2600,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a1",
+              "leftValue": "={{ $json.hoja }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "h4",
+      "name": "Guardar pedido o turno",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2820,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configuración').first().json.urlPlanilla }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ k: $('Configuración').first().json.clavePlanilla, hoja: $json.hoja, fila: $json.fila }) }}",
+        "options": {}
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "i2",
+      "name": "¿Telegram o web?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2600,
+        480
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a2",
+              "leftValue": "={{ $json.canal }}",
+              "rightValue": "telegram",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "t1",
+      "name": "Responder en Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2820,
+        420
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.respuesta }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "<tu credencial de Telegram>"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "r1",
+      "name": "Responder en la web",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2820,
+        580
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { reply: $json.respuesta, accion: $json.accion } }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Telegram": {
+      "main": [
+        [
+          {
+            "node": "Mensaje de Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensaje de Telegram": {
+      "main": [
+        [
+          {
+            "node": "Entrada unificada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat web": {
+      "main": [
+        [
+          {
+            "node": "Mensaje web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensaje web": {
+      "main": [
+        [
+          {
+            "node": "Entrada unificada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entrada unificada": {
+      "main": [
+        [
+          {
+            "node": "¿Tiene texto?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Tiene texto?": {
+      "main": [
+        [
+          {
+            "node": "Configuración",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuración": {
+      "main": [
+        [
+          {
+            "node": "Leer catálogo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer catálogo": {
+      "main": [
+        [
+          {
+            "node": "Leer preguntas frecuentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer preguntas frecuentes": {
+      "main": [
+        [
+          {
+            "node": "Armar pedido a Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar pedido a Gemini": {
+      "main": [
+        [
+          {
+            "node": "Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "main": [
+        [
+          {
+            "node": "Entender respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entender respuesta": {
+      "main": [
+        [
+          {
+            "node": "¿Telegram o web?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "¿Hay que anotar algo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Hay que anotar algo?": {
+      "main": [
+        [
+          {
+            "node": "Guardar pedido o turno",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Telegram o web?": {
+      "main": [
+        [
+          {
+            "node": "Responder en Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder en la web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}
